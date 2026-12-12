@@ -1,0 +1,19 @@
+[theme]
+base = "dark"
+primaryColor = "#8B6CFF"
+backgroundColor = "#0E1118"
+secondaryBackgroundColor = "#171B27"
+textColor = "#F2F4F8"
+borderColor = "#2C3144"
+linkColor = "#C4B5FD"
+font = "Kantumruy Pro:https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
+headingFont = "Kantumruy Pro:https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@600;700&display=swap"
+baseRadius = "0.8rem"
+buttonRadius = "0.75rem"
+baseFontSize = 16
+headingFontWeights = [600, 600, 600, 600, 500, 500]
+paddingTop = "1.4rem"
+paddingBottom = "2.5rem"
+
+[server]
+maxUploadSize = 500
