@@ -206,10 +206,41 @@ with tab_images:
         run_job("កំពុងបង្កើតវីដេអូ", work, "images")
     show_result("images", "final.mp4")
 
+# with tab_dub:
+#     st.caption("ប្រើតែវីដេអូដែលអ្នកមានសិទ្ធិ។ សាកជាមួយវីដេអូ ១–២ នាទីជាមុន។")
+#     url = st.text_input(
+#         "Link វីដេអូ",
+#         placeholder="https://",
+#         key="dub_url",
+#     )
+#     if st.button(
+#         "Dub ជាភាសាខ្មែរ",
+#         type="primary",
+#         icon=":material/record_voice_over:",
+#         width="stretch",
+#         key="b2",
+#     ):
+#         def work(status):
+#             if not url.strip():
+#                 raise ValueError("សូមបិទភ្ជាប់ link។")
+#             status.write("កំពុងទាញវីដេអូ…")
+#             download(url.strip(), "input.mp4")
+#             status.write("កំពុង dub ជាភាសាខ្មែរ… ជំហាននេះអាចចំណាយពេលច្រើន។")
+#             out = dub("input.mp4", "dubbed.mp4", voice_id)
+#             Path("input.mp4").unlink(missing_ok=True)
+#             return out
+
+#         run_job("កំពុង dub", work, "dub")
+#     show_result("dub", "dubbed_khmer.mp4")
 with tab_dub:
     st.caption("ប្រើតែវីដេអូដែលអ្នកមានសិទ្ធិ។ សាកជាមួយវីដេអូ ១–២ នាទីជាមុន។")
+    video_file = st.file_uploader(
+        "វីដេអូ",
+        type=["mp4", "mov", "mkv"],
+        key="dub_file",
+    )
     url = st.text_input(
-        "Link វីដេអូ",
+        "ឬ Link វីដេអូ (អាចមិនដំណើរការលើ YouTube)",
         placeholder="https://",
         key="dub_url",
     )
@@ -221,10 +252,13 @@ with tab_dub:
         key="b2",
     ):
         def work(status):
-            if not url.strip():
-                raise ValueError("សូមបិទភ្ជាប់ link។")
-            status.write("កំពុងទាញវីដេអូ…")
-            download(url.strip(), "input.mp4")
+            if video_file:
+                Path("input.mp4").write_bytes(video_file.getbuffer())
+            elif url.strip():
+                status.write("កំពុងទាញវីដេអូ…")
+                download(url.strip(), "input.mp4")
+            else:
+                raise ValueError("សូម Upload វីដេអូ ឬបិទភ្ជាប់ link។")
             status.write("កំពុង dub ជាភាសាខ្មែរ… ជំហាននេះអាចចំណាយពេលច្រើន។")
             out = dub("input.mp4", "dubbed.mp4", voice_id)
             Path("input.mp4").unlink(missing_ok=True)
