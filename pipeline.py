@@ -8,7 +8,7 @@ from deep_translator import MyMemoryTranslator
 
 FPS = 30
 VOICE = "km-KH-SreymomNeural"
-FONT = "Khmer UI"
+FONT = "Khmer OS"
 
 
 def run(cmd):
@@ -125,11 +125,8 @@ def build(lines, image_dir="images", target="km-KH", output="final.mp4"):
                     if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}])
     print("3/5 បង្កើត video...")
     images_to_video(image_dir, total / n_images)
-    print("4/5 បន្ថែម subtitle...")
-    make_srt(translated, total)
-    burn_subtitle("video.mp4", "subtitle.srt", "video_sub.mp4")
-    print("5/5 ភ្ជាប់សំឡេង...")
-    add_audio("video_sub.mp4", "voice.mp3", output)
+       print("4/4 ភ្ជាប់សំឡេង...")
+    add_audio("video.mp4", "voice.mp3", output)
     print("រួចរាល់៖", output)
     return output
 

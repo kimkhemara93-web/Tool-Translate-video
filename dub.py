@@ -359,19 +359,16 @@ def dub(video="input.mp4", output="dubbed.mp4", voice=None):
     # return output
 
 
-    print("5/5 បញ្ចូលគ្នាជា video តែមួយ...")
-    tmp = "dub_tmp.mp4"
-    burn_subtitle(video, "dub.srt", tmp)
-    # ជំនួសសំឡេងដើមទាំងស្រុង ដោយសំឡេងខ្មែរ
-    run(["ffmpeg", "-y", "-i", tmp, "-i", "dub.wav",
+    # 
+        print("5/5 ជំនួសសំឡេង...")
+    # ជំនួសសំឡេងដើមទាំងស្រុង ដោយសំឡេងខ្មែរ (គ្មាន subtitle)
+    run(["ffmpeg", "-y", "-i", video, "-i", "dub.wav",
          "-map", "0:v", "-map", "1:a",
          "-c:v", "copy", "-c:a", "aac", "-shortest", output])
 
     # លុបឯកសារបណ្តោះអាសន្ន
-    for f in [tmp, "dub.wav", "dub.srt", "audio.wav"]:
+    for f in ["dub.wav", "dub.srt", "audio.wav"]:
         Path(f).unlink(missing_ok=True)
-    print("រួចរាល់៖", output)
-    return output
 
 
 if __name__ == "__main__":

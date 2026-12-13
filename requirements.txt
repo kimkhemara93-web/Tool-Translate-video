@@ -1,4 +1,6 @@
 streamlit
-openai-whisper
 edge-tts
 deep-translator
+faster-whisper
+numpy
+yt-dlp
