@@ -38,6 +38,7 @@ def translate_lines(lines, target="km-KH", source="en-US"):
 def make_voice(text, path="voice.mp3", voice=VOICE):
     async def _go():
         await edge_tts.Communicate(text, voice).save(path)
+
     last = None
     for attempt in range(4):
         try:
@@ -45,7 +46,7 @@ def make_voice(text, path="voice.mp3", voice=VOICE):
             return path
         except Exception as e:
             last = e
-            print(f"សំឡេងបរាជ័យ (ដងទី {attempt+1}), ព្យាយាមម្តងទៀត...")
+            print(f"សំឡេងបរាជ័យ (ដងទី {attempt + 1}), ព្យាយាមម្តងទៀត...")
             time.sleep(5 * (attempt + 1))
     raise last
 
@@ -98,11 +99,13 @@ def make_srt(lines, total, path="subtitle.srt"):
     per = total / len(lines)
     with open(path, "w", encoding="utf-8") as f:
         for i, text in enumerate(lines):
-            f.write(f"{i+1}\n{srt_time(i*per)} --> {srt_time((i+1)*per)}\n{text}\n\n")
+            f.write(f"{i + 1}\n{srt_time(i * per)} --> "
+                    f"{srt_time((i + 1) * per)}\n{text}\n\n")
     return path
 
 
 def burn_subtitle(video, srt, output):
+    # មិនត្រូវបានប្រើក្នុង build() ទៀតទេ ប៉ុន្តែទុកឱ្យ dub.py នៅ import បាន
     style = f"FontName={FONT},FontSize=24,Outline=2,MarginV=40"
     run(["ffmpeg", "-y", "-i", video,
          "-vf", f"subtitles={srt}:force_style='{style}'",
@@ -116,16 +119,16 @@ def add_audio(video, audio, output):
 
 
 def build(lines, image_dir="images", target="km-KH", output="final.mp4"):
-    print("1/5 បកប្រែ...")
+    print("1/4 បកប្រែ...")
     translated = translate_lines(lines, target)
-    print("2/5 បង្កើតសំឡេង...")
+    print("2/4 បង្កើតសំឡេង...")
     make_voice(" ".join(translated))
     total = audio_duration("voice.mp3") + 0.5
     n_images = len([p for p in Path(image_dir).iterdir()
                     if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}])
-    print("3/5 បង្កើត video...")
+    print("3/4 បង្កើត video...")
     images_to_video(image_dir, total / n_images)
-       print("4/4 ភ្ជាប់សំឡេង...")
+    print("4/4 ភ្ជាប់សំឡេង (គ្មាន subtitle)...")
     add_audio("video.mp4", "voice.mp3", output)
     print("រួចរាល់៖", output)
     return output
